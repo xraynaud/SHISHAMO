@@ -30,7 +30,8 @@ if (parms$save_list[[length(parms$save_list)]] != parms$nb_iterations) {
     parms$save_list = c(parms$save_list, parms$nb_iterations)
 } #if last step not included in list, adds it: first and last steps always saved
 
-parms$save_res = T #T = save resource each time step / F = save last step only
+# Warning, parms$save_res = T does not work atm
+parms$save_res = F #T = save resource each time step / F = save last step only
 
 
 ### Simulation settings
@@ -55,7 +56,7 @@ parms$resources$thresh = 1e-15
 parms$biology$nSp = nSp# number of species (min 2): new variables must be as long as nSp
 
 parms$biology$N = rep(30,nSp) # min number of cell per species (as list)
-parms$biology$Nmax = rep(600,nSp) #max number of cell per species (as list)
+parms$biology$Nmax = rep(200,nSp) #max number of cell per species (as list)
 
 parms$biology$R = rep(20,nSp) # radius of species discs (as list)
 parms$biology$zone_size_distrib = rep("fixed", nSp)

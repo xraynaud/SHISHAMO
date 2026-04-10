@@ -13,27 +13,27 @@ is_cluster <- function() {
 if (is_cluster()) { # we're on a cluster
   #doMPI initialization
   require(doMPI)
-  cl <- startMPIcluster()
+  cl <- startMPIcluster(verbose = T)
   registerDoMPI(cl)
 } else {  #we're on a local machine assuming it is multicore
   require(doParallel)
-  
+
   cl <- makeCluster(detectCores()-10)
   registerDoParallel(cl)
 }
-#for (set in 5:5) {
-  nRes = 3
-  nSp = 2
+
+nRes = 3
+nSp = 2
 source("source/simulations/parms_generic_simple.R")
 
 parms.orig = parms
-for (R in c(10,20,30)) { #
+for (R in c(10)) { #
 #set.seed(1234)
   
   parms = parms.orig
   parms$biology$R = rep(R,parms$biology$nSp)
-  nsims = 16 #nbr of step between min and max cell number
-  replicates = 10 #repetition for a same cell number
+  nsims = 2 #nbr of step between min and max cell number
+  replicates = 2 #repetition for a same cell number
   
   distribs = rep(c("csr", "lgcp","lgcp_packed"), each = nsims*replicates)
   dist = c("csr", "lgcp","lgcp_packed")
@@ -59,7 +59,7 @@ for (R in c(10,20,30)) { #
     return(simulate(parms))
   }
   
-  save(outs, file = paste0("outs/",parms$prefix,"_R",R,".R"))
+  save(outs, file = paste0(parms$prefix,"_R",R,".R"))
 #}
 }
 if (is_cluster()) {
